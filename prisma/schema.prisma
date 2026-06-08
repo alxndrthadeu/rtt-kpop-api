@@ -1,0 +1,30 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Idol {
+  id             String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name           String
+  groupName      String   @map("group")
+  company        String
+  gender         String   @default("Female")
+  generation     String
+  birth_year     String?
+  roles          String[]
+  concept        String?
+  rarity         String
+  vocal          Int
+  dance          Int
+  rap            Int
+  stage_presence Int
+  visual         Int
+  tags           String[]
+  created_at     DateTime @default(now())
+
+  @@map("idols")
+}
